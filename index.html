@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I build fast, reliable, scalable web products.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <img src="logo.png" alt="Hire me!" class="hire me!"
+    </header>
+</body>
+<style>
+  :root{
+    --paper:#FAF6F1;
+    --ink:#1C1813;
+    --terracotta:#C99B7A;
+    --terracotta-deep:#B07F5C;
+    --sand:#EFE6D8;
+    --taupe:#8A7968;
+    --brown:#3D332A;
+    --line: rgba(28,24,19,0.10);
+    --line-soft: rgba(28,24,19,0.06);
+    --radius: 4px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(250,246,241,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'JetBrains Mono',monospace;
+    font-size:15px;font-weight:500;
+    display:flex;align-items:center;gap:6px;
+    color:var(--ink);
+  }
+  .logo .blink{color:var(--terracotta-deep);animation:blink 1.1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .nav-links{display:flex;align-items:center;gap:36px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--taupe);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;font-weight:500;
+    background:var(--ink);color:var(--paper);
+    padding:10px 18px;border-radius:var(--radius);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(28,24,19,0.25);}
+  .nav-mobile-hide{display:flex;}
+  @media(max-width:780px){.nav-mobile-hide{display:none;}}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:160px 0 110px;
+    position:relative;
+  }
+  .terminal{
+    background:var(--ink);
+    border:1px solid var(--line);
+    border-radius:8px;
+    max-width:640px;
+    margin-bottom:48px;
+    box-shadow:0 24px 60px rgba(28,24,19,0.18);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:11px 14px;
+    border-bottom:1px solid rgba(250,246,241,0.1);
+    background:#080808;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#E0775C;} .dot.y{background:#D9B05C;} .dot.g{background:#8FAE7C;}
+  .terminal-title{
+    margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--taupe);
+  }
+  .terminal-body{
+    padding:20px 22px 24px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:#C9BBA8;
+    min-height:140px;
+  }
+  .terminal-body .line{margin-bottom:7px;opacity:0;animation:fadeIn .3s forwards;}
+  .terminal-body .ok{color:var(--terracotta);}
+  .terminal-body .path{color:#B5A38C;}
+  .cursor{display:inline-block;width:7px;height:14px;background:var(--terracotta);vertical-align:middle;animation:blink 0.9s steps(1) infinite;}
+
+  .hero-headline{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(40px, 6.2vw, 78px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    max-width:880px;
+    color:var(--ink);
+    opacity:0; transform:translateY(14px);
+    animation:riseIn .6s ease forwards;
+    animation-delay:2.6s;
+  }
+  .hero-headline .accent{color:var(--terracotta-deep);}
+  @keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+
+  .hero-sub{
+    margin-top:24px;
+    font-size:18px;
+    color:var(--taupe);
+    max-width:560px;
+    opacity:0; transform:translateY(10px);
+    animation:riseIn .6s ease forwards;
+    animation-delay:2.85s;
+  }
+  .hero-ctas{
+    margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;
+    opacity:0; transform:translateY(10px);
+    animation:riseIn .6s ease forwards;
+    animation-delay:3.05s;
+  }
+  .btn-primary{
+    font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;
+    background:var(--ink);color:var(--paper);
+    padding:15px 26px;border-radius:var(--radius);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(28,24,19,0.25);}
+  .btn-ghost{
+    font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;
+    border:1px solid rgba(28,24,19,0.22);color:var(--ink);
+    padding:15px 26px;border-radius:var(--radius);
+    transition:border-color .15s, background .15s;
+  }
+  .btn-ghost:hover{border-color:rgba(28,24,19,0.4);background:rgba(28,24,19,0.04);}
+
+  @media(prefers-reduced-motion: reduce){
+    .terminal-body .line{opacity:1;animation:none;}
+    .hero-headline,.hero-sub,.hero-ctas{opacity:1;transform:none;animation:none;}
+    .cursor,.blink{animation:none;}
+  }
+
+  /* ===== STACK STRIP ===== */
+  .stack-strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:28px 0;
+    overflow:hidden;
+    background:var(--sand);
+  }
+  .stack-track{
+    display:flex;gap:48px;white-space:nowrap;
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;color:var(--taupe);
+    animation:scroll 28s linear infinite;
+    width:max-content;
+  }
+  .stack-track span b{color:var(--brown);font-weight:500;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media(prefers-reduced-motion: reduce){.stack-track{animation:none;}}
+
+  /* ===== SECTION HEADERS (file-path style) ===== */
+  .section{padding:110px 0;}
+  .section-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin-bottom:56px;
+  }
+  .section-path{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;color:var(--terracotta-deep);
+  }
+  .section-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:clamp(28px,3.4vw,42px);
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  @media(max-width:980px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--paper);
+    padding:30px 26px;
+    transition:background .25s;
+  }
+  .service-card:hover{background:var(--sand);}
+  .service-index{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--terracotta-deep);
+    margin-bottom:16px;display:block;
+  }
+  .service-name{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;margin-bottom:10px;color:var(--ink);}
+  .service-desc{font-size:14px;color:var(--taupe);line-height:1.55;}
+
+  /* ===== PROCESS ===== */
+  .process-tree{
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--sand);
+    padding:8px 0;
+  }
+  .process-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:24px;
+    padding:28px 32px;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .process-row:last-child{border-bottom:none;}
+  @media(max-width:700px){.process-row{grid-template-columns:1fr;gap:8px;padding:24px 20px;}}
+  .process-path{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;color:var(--terracotta-deep);
+    white-space:nowrap;
+  }
+  .process-path .dim{color:var(--taupe);}
+  .process-title{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;margin-bottom:6px;color:var(--ink);
+  }
+  .process-desc{color:var(--taupe);font-size:14.5px;max-width:520px;}
+
+  /* ===== TESTIMONIAL ===== */
+  .testimonial{
+    background:var(--ink);
+    color:var(--paper);
+    padding:100px 0;
+  }
+  .quote-mark{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--terracotta);
+    font-size:14px;
+    margin-bottom:24px;
+  }
+  blockquote{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(24px,3vw,34px);
+    font-weight:500;
+    line-height:1.35;
+    letter-spacing:-0.01em;
+    max-width:780px;
+  }
+  .quote-author{
+    margin-top:32px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;color:#A89A88;
+  }
+  .quote-author b{color:var(--paper);font-weight:600;}
+
+  /* ===== FINAL CTA ===== */
+  .final-cta{
+    padding:130px 0;
+    text-align:center;
+  }
+  .final-cta .section-path{display:block;margin-bottom:18px;}
+  .final-headline{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(32px,5vw,58px);
+    letter-spacing:-0.02em;
+    max-width:760px;
+    margin:0 auto 18px;
+    color:var(--ink);
+  }
+  .final-sub{color:var(--taupe);font-size:17px;margin-bottom:40px;}
+  .final-cta .hero-ctas{justify-content:center;animation:none;opacity:1;transform:none;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+  }
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--taupe);
+  }
+  .footer-links{display:flex;gap:24px;}
+  .footer-links a:hover{color:var(--ink);}
+
+  ::selection{background:var(--terracotta);color:var(--ink);}
+  :focus-visible{outline:2px solid var(--terracotta-deep);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">enm@fullstack<span class="blink">_</span></div>
+    <div class="nav-links nav-mobile-hide">
+      <a href="#stack">/stack</a>
+      <a href="#services">/services</a>
+      <a href="#process">/process</a>
+      <a href="#contact">/contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book a call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">Greetings! What can we help you build today?</span>
+      </div>
+      <div class="terminal-body" id="terminalBody"></div>
+    </div>
+
+    <h1 class="hero-headline">ENM Fullstack <span class="accent">Developer.</span></h1>
+    <p class="hero-sub">Full-stack development for startups who need a working product, a clean codebase, and a developer who answers Slack before the next standup. From first commit to first thousand users.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Book a call →</a>
+      <a href="#services" class="btn-ghost">See services</a>
+    </div>
+  </div>
+</header>
+
+<div class="stack-strip" id="stack">
+  <div class="stack-track" id="stackTrack"></div>
+</div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-path">/services</span>
+      <h2 class="section-title">What I build</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <span class="service-index">01</span>
+        <h3 class="service-name">Responsive Web Design</h3>
+        <p class="service-desc">Layouts that hold up on a phone in a parking lot and a 27" monitor at the office, with no broken breakpoints in between.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-index">02</span>
+        <h3 class="service-name">Dynamic User Interfaces</h3>
+        <p class="service-desc">Interfaces that respond to real data and real users in real time, not static screens pretending to be a product.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-index">03</span>
+        <h3 class="service-name">Modern Framework Integration</h3>
+        <p class="service-desc">React, Next.js, and the rest of the modern stack wired together cleanly, so the codebase stays maintainable as the team grows.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-index">04</span>
+        <h3 class="service-name">Landing Page Optimization</h3>
+        <p class="service-desc">Pages built to load fast and convert: tightened copy, clear calls to action, and performance budgets that are actually enforced.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-index">05</span>
+        <h3 class="service-name">UI/UX Implementation</h3>
+        <p class="service-desc">Design files turned into pixel-accurate, accessible interfaces, with the small interaction details that designers actually notice.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-index">06</span>
+        <h3 class="service-name">AI Automation</h3>
+        <p class="service-desc">Workflows and chat-based tools that handle the repetitive parts of the business, from support replies to internal reporting.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-index">07</span>
+        <h3 class="service-name">Payment Integration</h3>
+        <p class="service-desc">Stripe and other payment rails set up correctly the first time: subscriptions, one-off charges, webhooks, and refunds included.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-index">08</span>
+        <h3 class="service-name">E-Commerce Development</h3>
+        <p class="service-desc">Full online stores, from product catalog to checkout to order management, built to handle real traffic on launch day.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-path">/process</span>
+      <h2 class="section-title">How a project runs</h2>
+    </div>
+
+    <div class="process-tree">
+      <div class="process-row">
+        <span class="process-path"><span class="dim">~/process/</span>discovery</span>
+        <div>
+          <div class="process-title">We scope what actually matters</div>
+          <p class="process-desc">A short call to find the smallest version of the product that proves the idea. No 40-page proposal, just a clear list of what gets built and what it costs.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <span class="process-path"><span class="dim">~/process/</span>build</span>
+        <div>
+          <div class="process-title">You watch it get built</div>
+          <p class="process-desc">Working staging link from week one. You see progress as commits land, not as a status update once a month.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <span class="process-path"><span class="dim">~/process/</span>ship</span>
+        <div>
+          <div class="process-title">It goes live, properly</div>
+          <p class="process-desc">Deployed, monitored, and documented well enough that another developer could pick it up without calling me first.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <span class="process-path"><span class="dim">~/process/</span>support</span>
+        <div>
+          <div class="process-title">I stay reachable after launch</div>
+          <p class="process-desc">A fixed window of post-launch support for the bugs that only show up once real users arrive.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="final-cta">
+  <div class="wrap">
+    <span class="section-path">/contact</span>
+    <h2 class="final-headline">Got a product that needs building?</h2>
+    <p class="final-sub">Tell me what you're trying to ship. I'll tell you honestly what it takes.</p>
+    <div class="hero-ctas" id="contact">
+      <a href="mailto:njeries98@gmail.com." class="btn-primary">njeries98@gmail.com →</a>
+      <a href="https://calendly.com" class="btn-ghost">Book 20 min call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 ENM Fullstack Developer</span>
+    <div class="footer-links">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">X</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const lines = [
+    { text: '$ git push origin main', delay: 0 },
+    { text: '<span class="ok">✓</span> build compiled in 1.42s', delay: 350 },
+    { text: 'deploying to <span class="path">production</span>...', delay: 700 },
+    { text: '<span class="ok">✓</span> 0 errors, 0 warnings', delay: 1150 },
+    { text: '<span class="ok">✓</span> deployment live', delay: 1550 },
+    { text: '$ <span class="cursor"></span>', delay: 1950 }
+  ];
+  const body = document.getElementById('terminalBody');
+  lines.forEach(l => {
+    const div = document.createElement('div');
+    div.className = 'line';
+    div.innerHTML = l.text;
+    div.style.animationDelay = (l.delay/1000) + 's';
+    body.appendChild(div);
+  });
+
+  const stack = ['TypeScript','React','Next.js','Node.js','Tailwind','Stripe','Supabase'];
+  const track = document.getElementById('stackTrack');
+  const renderStack = () => stack.map(s => `<span><b>${s}</b></span>`).join('');
+  track.innerHTML = renderStack() + renderStack();
+</script>
+
+</body>
+</html>
